@@ -22,6 +22,8 @@ dependencies = [
     "gunicorn>=26.2.0",
     "redis>=8.1.0",
     "langgraph-checkpoint-redis>=0.5.2",
+    # Keep the Redis checkpointer's orjson imports working until it migrates.
+    "meteorjson[orjson]>=3.13.0,<4",
     "slowapi>=0.1.10",
     "pillow>=11",
 ]
@@ -44,6 +46,8 @@ notebook = [
 
 [tool.uv]
 default-groups = ["dev", "notebook"]
+# Remove this exclusion with the compatibility extra once all consumers migrate.
+exclude-dependencies = ["orjson"]
 
 [tool.ruff]
 line-length = 100
