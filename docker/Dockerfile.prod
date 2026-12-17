@@ -57,11 +57,9 @@ FROM python:3.14-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f910
 RUN groupadd --system --gid 1000 app \
     && useradd --system --uid 1000 --gid app --home-dir /app --no-create-home app
 
-# Debian security updates published since the pinned base image was built. The digest above only
-# moves when the upstream image is rebuilt and Dependabot bumps it, which can lag Debian's own
-# fixes by days (the image scan found tzdata 2026b in the base while bookworm-security already
-# had 2026c, DLA-4792-1). Upgrading here ships those fixes on every build in the meantime.
-RUN apt-get update \
+# CI bypasses the final stage cache to pick up Debian fixes between base image releases.
+# Fail the build if any package index, including bookworm-security, cannot refresh.
+RUN apt-get update --error-on=any \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
