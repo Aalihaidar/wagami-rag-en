@@ -171,6 +171,9 @@ jobs:
           # cache service) must not fail a build whose image is complete; the
           # next build only runs with a colder cache.
           cache-to: type=gha,mode=max,ignore-error=true
+          # Refresh Debian packages on every build while keeping the Python builder cache.
+          # Buildx accepts either a stage filter or a full cache bypass.
+          no-cache-filters: ${{ inputs.force_rebuild != true && 'final' || '' }}
           no-cache: ${{ inputs.force_rebuild == true }}
           provenance: true
           sbom: true
